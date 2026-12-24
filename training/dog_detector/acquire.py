@@ -21,7 +21,7 @@ DATA = ROOT / "data"
 OXFORD_URL = "https://www.robots.ox.ac.uk/~vgg/data/pets/data/images.tar.gz"
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 ALLOWED_LICENSES = ("cc by", "cc0", "public domain")
-USER_AGENT = "DetectoDogResearch/1.0 (markmitchell451@gmail.com)"
+USER_AGENT = "DetectoDogResearch/1.0 (https://github.com/mm-camelcase/detectodog)"
 
 
 def safe_name(value: str) -> str:
