@@ -6,7 +6,7 @@ DetectoDog identifies the likely breed of a dog from a photograph. The model rec
 
 The Expo app runs on Android and the web. It can take a photo or use one from the photo library, submit it for classification, save results locally and share a result.
 
-The web app is an installable PWA. Android preview builds are produced as APK files through Expo EAS.
+The web app is an installable PWA. The Expo EAS `preview` profile is configured to build an Android APK. No APK is published in this repository.
 
 ## 🧠 Models and API
 
@@ -25,15 +25,23 @@ flowchart LR
 
 The breed model is an EfficientNet-B0 model trained on the [Stanford Dogs data set](http://vision.stanford.edu/aditya86/ImageNetDogs/):
 
-- 20,580 images
 - 120 breeds
-- 84.36% best validation accuracy
+- 84.36% best-epoch accuracy on the Stanford Dogs test split (12,000 training images, 8,580 test images; the same split was used to pick the epoch, so it is not an untouched final-test figure)
 
 The detector is a small classifier trained from the breed model's output. It prevents weak forced matches for images such as landscapes, vehicles and furniture. The original breed model remains unchanged.
 
+Detector results on 708 test images (634 dog, 74 not dog), from [`model/dog-detector-evaluation.json`](model/dog-detector-evaluation.json):
+
+| Metric | Value |
+|---|---|
+| ROC AUC | 0.990 |
+| Test samples | 708 |
+| Dog recall | 96.8% |
+| Not-dog precision | 76.7% |
+
 Both models are packaged in one API container and run inside the same Lambda request. There is one public API and no second service to operate.
 
-The notebooks and training scripts cover data preparation, augmentation, transfer learning, evaluation and ONNX export.
+The [training notebook](detectodog_final_structured.ipynb) covers data preparation, augmentation, transfer learning and evaluation for the breed model. The [dog detector scripts](training/dog_detector/README.md) cover data acquisition, training, ONNX export and evaluation.
 
 Photos are processed in memory and are not stored by the API.
 
@@ -49,6 +57,8 @@ Terraform provisions one production environment in `eu-west-1`:
 - ECR for the API container and both ONNX models
 - S3 and CloudFront for the web app
 - CloudWatch logs and an AWS budget alert
+
+Setup and deployment steps are in the [Terraform README](infrastructure/terraform/README.md).
 
 The Lambda scales to zero when unused. Expected portfolio usage is approximately €0–€5 per month.
 
