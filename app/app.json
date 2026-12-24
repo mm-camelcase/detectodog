@@ -23,8 +23,7 @@
         "backgroundColor": "#2E1257"
       },
       "permissions": [
-        "android.permission.CAMERA",
-        "android.permission.RECORD_AUDIO"
+        "android.permission.CAMERA"
       ]
     },
     "web": {
@@ -37,7 +36,8 @@
         "expo-image-picker",
         {
           "photosPermission": "DetectoDog opens only the photo you choose for breed identification.",
-          "cameraPermission": "DetectoDog uses your camera only to take a dog photo you choose to identify."
+          "cameraPermission": "DetectoDog uses your camera only to take a dog photo you choose to identify.",
+          "microphonePermission": false
         }
       ]
     ],
