@@ -1,15 +1,26 @@
-# DetectoDog
+<h1 align="center">DetectoDog</h1>
 
-DetectoDog identifies the likely breed of a dog from a photograph. It is an Expo app, an API that runs two ONNX models, and Terraform for AWS. The breed model recognises 120 breeds and returns its three closest matches.
+<p align="center">
+  <strong>Identifies the likely breed of a dog from a photograph.</strong><br>
+  An Expo app, an API that runs two ONNX models, and Terraform for AWS. The breed model recognises 120 breeds and returns its three closest matches.
+</p>
 
-| | |
-| --- | --- |
-| **Status** | Working demo. No APK is published here, and the accuracy figure has a caveat. See [Limits](#limits). |
-| **Stack** | Expo and React Native (TypeScript), FastAPI, ONNX Runtime, Terraform, AWS Lambda |
-| **Run it** | The API with Uvicorn, the app with `npm start`. See [Run it](#run-it). |
-| **Check it** | `make check` [![Verify](https://github.com/mm-camelcase/detectodog/actions/workflows/verify.yml/badge.svg)](https://github.com/mm-camelcase/detectodog/actions/workflows/verify.yml) |
-| **For agents** | [`AGENTS.md`](AGENTS.md) |
-| **Licence** | [MIT](LICENSE) |
+<p align="center">
+  <a href="https://github.com/mm-camelcase/detectodog/actions/workflows/verify.yml"><img alt="Verify" src="https://github.com/mm-camelcase/detectodog/actions/workflows/verify.yml/badge.svg"></a>
+  <img alt="Expo" src="https://img.shields.io/badge/Expo-555555?logo=expo&logoColor=white">
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white">
+  <img alt="ONNX Runtime" src="https://img.shields.io/badge/ONNX_Runtime-005CED?logo=onnx&logoColor=white">
+</p>
+
+<p align="center">
+  <a href="#run-it">Run it</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#results">Results</a> ·
+  <a href="#app">App</a> ·
+  <a href="#aws">AWS</a> ·
+  <a href="#limits">Limits</a> ·
+  <a href="AGENTS.md">For agents</a>
+</p>
 
 <p align="center">
   <picture>
@@ -17,6 +28,10 @@ DetectoDog identifies the likely breed of a dog from a photograph. It is an Expo
     <img src="docs/readme/overview-light.svg" width="560" alt="Diagram: The Expo app, on Android and the web, sends a photo through API Gateway to the API. The API is FastAPI in one container on AWS Lambda. It runs the breed model detectodog-1.0, which knows 120 breeds, then the dog detector dog-detector-1.0, and the answer is three breed matches or no dog found. Photos are processed in memory and are not stored. The API fetches breed profiles from the Stratonauts Dog API and keeps a local fallback.">
   </picture>
 </p>
+
+**Status:** working demo. No APK is published here, and the accuracy figure has a caveat. See [Limits](#limits).
+
+**Stack:** Expo and React Native (TypeScript), FastAPI, ONNX Runtime, Terraform, AWS Lambda.
 
 ## What it shows
 
