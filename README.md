@@ -93,6 +93,8 @@ cd app
 npm run verify
 ```
 
+`make check` at the repository root runs the app, API and Terraform checks on your machine. The emulator check runs only in GitHub Actions.
+
 ## 🔮 Current limits
 
 - Breed profiles depend on third-party data and may not cover every model label.
