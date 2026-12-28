@@ -43,3 +43,7 @@ infrastructure/terraform/.terraform/
 infrastructure/terraform/*.tfstate*
 infrastructure/terraform/*.tfplan
 infrastructure/terraform/terraform.tfvars
+
+# Local secrets
+.wandb.env
+wandb/
