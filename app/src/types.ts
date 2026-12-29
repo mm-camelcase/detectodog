@@ -41,3 +41,5 @@ export type BreedInfo = {
   provider: string;
   provider_url: string;
 };
+
+export type Screen = "home" | "breeds" | "preview" | "analysing" | "results" | "profile" | "history" | "notDog" | "error";
