@@ -14,10 +14,10 @@ DetectoDog guesses a dog's breed from a photo. It is a public portfolio demo wit
 ## Layering
 
 - The three parts do not import each other. The app reaches the API over HTTP, and only from `app/src/api.ts`.
-- App: `App.tsx` -> `src/`. Inside `src/`, `api.ts` imports `types.ts`. Nothing in `src/` imports `App.tsx`.
+- App: `App.tsx` -> `src/`. Inside `src/`, `screens/` imports `components/`, never the other way round, and `api.ts` imports `types.ts`. Nothing in `src/` imports `App.tsx`.
 - API: `api/app/main.py` -> `api/app/model.py` and `api/app/breed_info.py`. Those two import nothing else in this repo. `api/tests/` and `api/scripts/` import `api/app`, never the other way round.
 - `model/` is data that `api/app` reads at run time. `api/scripts/` and `training/dog_detector/` are tools that produce it. They are not part of the service.
-- New code goes in the part that owns the job. Today `app/App.tsx` holds every screen and all styles in one large file. Do not copy that. Put new components and helpers in `app/src/`.
+- New code goes in the part that owns the job. `app/App.tsx` holds the state and the wiring between screens. Put screens in `app/src/screens/`, shared components in `app/src/components/`, styles in `app/src/styles.ts` and helpers in `app/src/`.
 - Checked by: review. There is no layering test yet.
 
 ## Rules
