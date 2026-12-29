@@ -36,7 +36,7 @@ DetectoDog guesses a dog's breed from a photo. It is a public portfolio demo wit
 <!-- agent-standards:end -->
 - Nothing deploys on a push. The workflow only checks. `terraform apply`, `docker push`, `aws s3 sync` and `npm run build:apk` (a cloud build at Expo) change live systems. They are the owner's to run.
 - The API contract is written in three places: the routes in `api/app/main.py`, the calls and types in `app/src/api.ts` and `app/src/types.ts`, and one `aws_apigatewayv2_route` for each route in `infrastructure/terraform/main.tf`. Change them together.
-- `app/src/breeds.ts` repeats the 120 breeds in `model/breeds.json`. No script keeps them in step. Keep them the same.
+- `app/src/breeds.ts` repeats the 120 breeds in `model/breeds.json`. Keep them the same. A test in `api/tests/` fails when they differ.
 - The image preprocessing is written twice, in `api/app/model.py` and in `training/dog_detector/train.py`. The dog detector was trained on its output. Ask first before you change either.
 - The `.onnx` files and the figures in `model/*.json` come from training and evaluation runs. Do not edit them by hand. Do not retrain or re-export a model unless the task asks for it.
 - `app/android/` is a tracked native project that CI builds. The app version and the Android permissions are set there and in `app/app.json`. Change both.
@@ -49,7 +49,7 @@ DetectoDog guesses a dog's breed from a photo. It is a public portfolio demo wit
 - `make check` passes and its output is shown.
 - README claims still match what the code does. That includes the model figures in `README.md`, which come from `model/model_config.json` and `model/dog-detector-evaluation.json`.
 - For a change under `app/`: say that the `android-startup` job still has to pass in CI. `make check` does not run it.
-- For a change to inference or to a file in `model/`: say how you checked it. No test runs the ONNX models.
+- For a change to inference or to a file in `model/`: say how you checked it. The tests run the ONNX models on a generated image. They do not measure accuracy.
 
 ## Pointers
 
