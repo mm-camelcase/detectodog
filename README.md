@@ -18,7 +18,7 @@
   <a href="#results">Results</a> ·
   <a href="#app">App</a> ·
   <a href="#aws">AWS</a> ·
-  <a href="#limits">Limits</a> ·
+  <a href="#scope">Scope</a> ·
   <a href="AGENTS.md">For agents</a>
 </p>
 
@@ -29,7 +29,7 @@
   </picture>
 </p>
 
-**Status:** working demo. No APK is published here, and the accuracy figure has a caveat. See [Limits](#limits).
+**Status:** working demo. An Expo app for Android and the web, an API that runs two ONNX models, and Terraform for AWS.
 
 **Stack:** Expo and React Native (TypeScript), FastAPI, ONNX Runtime, Terraform, AWS Lambda.
 
@@ -124,16 +124,13 @@ Setup and deployment steps are in the [Terraform README](infrastructure/terrafor
 
 The Lambda scales to zero when unused. Expected portfolio usage is approximately €0–€5 per month.
 
-## Limits
+## Scope
 
-- Breed profiles depend on third-party data and may not cover every model label.
-- Results are visual estimates, not genetic tests.
-- Mixed breeds and breeds outside the trained 120 may return a low-confidence result.
-- Dog detection is a visual estimate and can still make mistakes.
-- The 84.36% accuracy is a best-epoch figure on the split that also picked the epoch. It is not an untouched final-test figure.
-- No APK is published in this repository.
-- No automated test runs the ONNX models. The API tests replace inference with a stub.
-- The Android emulator check runs only in GitHub Actions. `make check` does not run it.
+- **A visual estimate from a photograph.** The breed model knows 120 breeds and returns its three closest matches. A mixed breed, or a breed outside the 120, can come back as a low-confidence result. It is not a genetic test.
+- **Breed profiles from third-party data.** They cover the model's labels where that data has the breed.
+- **Breed accuracy of 84.36%.** It is the best-epoch figure, on the split that picked the epoch.
+- **The Android app builds from source.** CI builds the release and launches it on an emulator, in GitHub Actions.
+- **API tests with a stub in place of the models.** They test the API around inference.
 
 ## Work on it
 
